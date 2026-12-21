@@ -122,9 +122,9 @@ dialog[data-k=yellow] .dh{color:var(--ink)}dialog[data-k=yellow] .dsticker{color
 /* summer */
 .sum .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .panel{border-radius:40px;padding:48px;color:var(--white);position:relative;overflow:clip;isolation:isolate;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-.panel::before{content:"";position:absolute;inset:0;background:var(--pp) 0 0/280px;opacity:.28;z-index:-1;transition:transform 1.2s var(--ease)}
+.panel::before{content:"";position:absolute;inset:0;background:var(--hc);-webkit-mask:url(p-yellow.png) 0 0/280px;mask:url(p-yellow.png) 0 0/280px;opacity:.5;z-index:-1;transition:transform 1.2s var(--ease)}
 .panel:hover::before{transform:scale(1.12) rotate(2deg)}
-.panel.t{background:var(--teal);--pp:url(p-teal.png)}.panel.b{background:var(--orange);--pp:url(p-yellow.png)}
+.panel.t{background:var(--teal);--hc:var(--orange)}.panel.b{background:var(--orange);--hc:var(--teal)}
 .panel p{max-width:34ch}
 /* teachers */
 .teach{background:var(--cream)}
@@ -133,9 +133,9 @@ dialog[data-k=yellow] .dh{color:var(--ink)}dialog[data-k=yellow] .dsticker{color
 .cbtn button{width:52px;height:52px;border-radius:50%;border:0;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
 .cbtn button:hover:not(:disabled){transform:scale(1.1);background:var(--yellow)}.cbtn button:disabled{opacity:.3;cursor:default}
 .cbtn svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.tcar{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 24px 16px;margin:0 -24px;scroll-padding:0 24px}
+.tcar{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px calc(50vw - min(145px,39vw)) 16px;margin:0 calc(50% - 50vw);scroll-padding:0 calc(50vw - min(145px,39vw))}
 .tcar::-webkit-scrollbar{display:none}
-.tc{--c:var(--blue);flex:0 0 min(290px,78vw);scroll-snap-align:start;background:var(--white);border-radius:var(--r);padding:12px 12px 24px;transition:transform .35s var(--ease)}
+.tc{--c:var(--blue);flex:0 0 min(290px,78vw);scroll-snap-align:center;background:var(--white);border-radius:var(--r);padding:12px 12px 24px;transition:transform .35s var(--ease)}
 .tc:hover{transform:translateY(-6px)}
 .tph{position:relative;aspect-ratio:4/5;border-radius:20px;background:var(--c);overflow:hidden;isolation:isolate;margin-bottom:18px}
 .tph::before{content:"";position:absolute;inset:0;background:url(p-yellow.png) 0 0/150px;opacity:.2;z-index:-1}
@@ -170,6 +170,7 @@ details p{margin-top:12px;max-width:60ch}
 .contact address a{font:800 1.4rem var(--head);text-decoration:none}
 form{background:var(--paper);color:var(--ink);border-radius:36px;padding:36px;display:grid;gap:16px}
 label{font-weight:700;display:grid;gap:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px}
 input{font:inherit;padding:15px 18px;border:2px solid var(--cream);border-radius:16px;background:var(--white);min-height:52px;transition:border-color .2s}
 input:focus{border-color:var(--blue);outline:none}
 .ck{display:flex;gap:10px;font-weight:400;font-size:15px;align-items:flex-start}
@@ -243,7 +244,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 </div></section>
 
 <section class="facts" aria-label="Школа в цифрах"><div class="wrap">
-<div class="rise"><b data-n="7">7</b>лет обучаем</div>
+<div class="rise"><b data-n="8">8</b>лет обучаем</div>
 <div class="rise"><b data-n="270">270</b>учеников выпускается ежегодно</div>
 <div class="rise"><b data-n="2">2</b>филиала в Великом Новгороде</div>
 </div></section>
@@ -303,7 +304,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 <form action="mailto:magiceng.vn@gmail.com" method="post" enctype="text/plain">
 <label>Ваше имя<input name="name" autocomplete="name" required></label>
 <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
-<label>Имя и возраст ребёнка<input name="child"></label>
+<div class="two"><label>Имя ребёнка<input name="child" autocomplete="off"></label><label>Возраст<input name="age" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="7"></label></div>
 <label class="ck"><input type="checkbox" required><span>Согласен с <a href="https://magiceng.ru/politika">политикой конфиденциальности</a></span></label>
 <button class="btn o" type="submit">Записаться на пробный урок</button>
 </form>
