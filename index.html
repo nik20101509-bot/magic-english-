@@ -34,7 +34,7 @@ section{padding:96px 0;position:relative}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--white);padding:10px 16px;border-radius:12px;z-index:99}
 .skip:focus{left:8px}
 /* nav */
-header{position:sticky;top:0;z-index:50;background:var(--paper);box-shadow:0 1px 0 rgba(13,13,13,.07)}
+header{position:sticky;top:0;z-index:70;background:var(--paper);box-shadow:0 1px 0 rgba(13,13,13,.07)}
 .nav{display:flex;align-items:center;gap:28px;height:76px}
 .nav img{height:52px;width:auto;transition:transform .3s var(--ease)}.nav>a:first-child:hover img{transform:scale(1.06)}
 .nav nav{display:flex;gap:6px;margin-left:auto}
@@ -51,7 +51,7 @@ header{position:sticky;top:0;z-index:50;background:var(--paper);box-shadow:0 1px
 .hero{padding:40px 0 80px;min-height:calc(100svh - 76px);display:flex;align-items:center;background:var(--cream);overflow:clip;isolation:isolate}
 .pat{position:absolute;inset:-6%;background:url(p-blue.png) 0 0/340px;opacity:.16;z-index:-2;will-change:transform}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;width:100%}
-.hero p{font-size:1.3rem;max-width:30ch;margin:22px 0 32px}
+.hero p{font:800 clamp(1.5rem,3.4vw,2.3rem)/1.2 var(--head);max-width:22ch;margin:24px 0 34px}.hero mark{background:linear-gradient(transparent 60%,var(--yellow) 60%);color:inherit;padding:0 .08em}
 .acts{display:flex;flex-wrap:wrap;gap:16px}
 .stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
 .stage .blob{position:absolute;inset:6%;background:var(--blue);border-radius:50%}
@@ -81,10 +81,25 @@ header{position:sticky;top:0;z-index:50;background:var(--paper);box-shadow:0 1px
 .card h3{font-size:1.2rem}
 .card span{font-weight:700}
 .card i{font-style:normal;font:800 14px var(--head);background:var(--c);color:var(--white);width:max-content;padding:8px 14px;border-radius:99px}
-dialog{border:0;border-radius:var(--r);padding:36px;max-width:min(560px,92vw);background:var(--paper);box-shadow:0 30px 80px rgba(13,13,13,.35)}
+dialog{--c:var(--blue);border:0;border-radius:32px;padding:0;width:min(640px,94vw);max-height:90svh;overflow:auto;background:var(--paper);box-shadow:0 30px 80px rgba(13,13,13,.4)}
+dialog[open]{animation:dpop .45s var(--ease)}
+@keyframes dpop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes dsheet{from{transform:translateY(100%)}}
 dialog::backdrop{background:rgba(13,13,13,.5)}
-dialog dl{margin:18px 0 26px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
-dialog dt{font-weight:700}
+.dh{position:relative;background:var(--c);color:var(--white);padding:34px 36px 28px;isolation:isolate;overflow:hidden}
+.dh::before{content:"";position:absolute;inset:0;background:url(p-yellow.png) 0 0/220px;opacity:.18;z-index:-1}
+.dage{font:800 15px var(--head);margin-bottom:8px}
+.dh h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 16px;max-width:88%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:rgba(255,255,255,.24);padding:8px 14px;border-radius:99px;font-weight:700;font-size:15px}
+.dclose{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(13,13,13,.25);color:inherit;font:700 26px/1 var(--head);cursor:pointer;transition:transform .3s var(--ease)}.dclose:hover{transform:rotate(90deg) scale(1.08)}
+.db{padding:30px 36px 36px}.db h3{margin-bottom:10px}.db>p{margin-bottom:26px}
+.gain{background:var(--cream);border-radius:24px;padding:24px;margin-bottom:26px}.gain h3{margin-bottom:14px}
+.stat{display:flex;align-items:center;gap:16px;margin-bottom:18px}.stat b{font:800 clamp(2.2rem,6vw,3.2rem)/1 var(--head);color:var(--c);white-space:nowrap}.stat span{font-weight:700}
+.gain ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.gain li{background:var(--white);border-radius:99px;padding:10px 18px 10px 42px;font-weight:700;position:relative}
+.gain li::before{content:"";position:absolute;left:18px;top:50%;width:6px;height:11px;border:solid var(--c);border-width:0 3px 3px 0;transform:translateY(-65%) rotate(45deg)}
+dialog[data-k=yellow] .dh{color:var(--ink)}dialog[data-k=yellow] .chips span{background:rgba(13,13,13,.1)}dialog[data-k=yellow] .stat b{color:var(--ink)}dialog[data-k=yellow] .gain li::before{border-color:var(--ink)}
+@media(max-width:560px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:92svh}dialog[open]{animation:dsheet .45s var(--ease)}.dh{padding:28px 22px 22px}.db{padding:24px 22px 28px}.stat{flex-direction:column;align-items:flex-start;gap:6px}}
 /* summer */
 .sum .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .panel{border-radius:40px;padding:48px;color:var(--white);position:relative;overflow:clip;isolation:isolate;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
@@ -131,6 +146,19 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 .js .rise.in{opacity:1;transform:none}
 @media(max-width:960px){.nav nav,.tel{display:none}.hero .wrap,.sum .wrap,.contact .wrap{grid-template-columns:1fr}.grid,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{grid-template-columns:1fr}.why ul{grid-template-columns:1fr}.why li,.why li:nth-child(n){grid-column:auto}.stage{max-width:420px;margin:auto;width:100%}.nav .btn{margin-left:auto}}
 @media(max-width:560px){section{padding:64px 0}.grid,.tg{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr}.acts .btn{width:100%}.panel{padding:30px}}
+/* мобильное меню */
+.burger{display:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--cream);cursor:pointer;position:relative;flex:none}
+.burger span{position:absolute;left:14px;right:14px;height:3px;border-radius:3px;background:var(--ink);transition:transform .45s var(--ease),top .45s var(--ease)}
+.burger span:first-child{top:18px}.burger span:last-child{top:27px}
+.burger[aria-expanded=true] span:first-child{top:22px;transform:rotate(45deg)}.burger[aria-expanded=true] span:last-child{top:22px;transform:rotate(-45deg)}
+.scrim{position:fixed;inset:0;background:rgba(13,13,13,.45);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;z-index:55}
+.mm{position:fixed;top:0;right:0;bottom:0;width:min(86vw,360px);background:var(--paper);z-index:60;padding:104px 28px 32px;display:flex;flex-direction:column;gap:4px;transform:translateX(105%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s;border-radius:32px 0 0 32px;box-shadow:-20px 0 60px rgba(13,13,13,.2)}
+.mm a:not(.btn){font:800 1.6rem var(--head);text-decoration:none;padding:12px 0;opacity:0;transform:translateX(28px);transition:opacity .4s,transform .55s var(--ease)}
+.mm .btn{margin-top:20px}
+.menu-open{overflow:hidden}.menu-open .mm{transform:none;visibility:visible}.menu-open .scrim{opacity:1;visibility:visible}.menu-open .mm a{opacity:1;transform:none}
+.menu-open .mm a:nth-child(2){transition-delay:.05s}.menu-open .mm a:nth-child(3){transition-delay:.1s}.menu-open .mm a:nth-child(4){transition-delay:.15s}.menu-open .mm a:nth-child(5){transition-delay:.2s}.menu-open .mm a:nth-child(6){transition-delay:.25s}
+@media(max-width:960px){.burger{display:block}.nav{gap:12px}}
+@media(max-width:420px){.nav .btn{padding:12px 18px;font-size:15px}.nav img{height:46px}}
 /* заставка: рука, надпись прилетает, щелчок, всё падает вниз */
 .intro{display:none}
 .intro-on{overflow:hidden}
@@ -161,13 +189,16 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 <nav aria-label="Основное меню"><a href="#kursy">Курсы</a><a href="#lager">Лето</a><a href="#prepodavateli">Преподаватели</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a></nav>
 <a class="tel" href="tel:+79021481058">+7 902 148 10 58</a>
 <a class="btn o" href="#kontakty" data-mag>Записаться</a>
+<button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
 </div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="mm" id="mm" aria-label="Меню" inert><a href="#kursy">Курсы</a><a href="#lager">Лето</a><a href="#prepodavateli">Преподаватели</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a><a href="tel:+79021481058">+7 902 148 10 58</a><a class="btn o" href="#kontakty">Записаться</a></aside>
 <main id="main">
 <section class="hero" id="top"><div class="pat"></div><div class="wrap">
 <div>
 <h1>Английский для детей в Великом Новгороде</h1>
-<p>Пробный урок и диагностика знаний в подарок.</p>
-<div class="acts"><a class="btn o" href="#kontakty" data-mag>Получить бесплатно</a><a class="btn ghost" href="#kursy" data-mag>Выбрать курс</a></div>
+<p>Пробный урок и диагностика знаний <mark>в подарок</mark></p>
+<div class="acts"><a class="btn ghost" href="#kontakty" data-mag>Получить бесплатно</a><a class="btn ghost" href="#kursy" data-mag>Выбрать курс</a></div>
 </div>
 <div class="stage"><div class="blob"></div>
 <button type="button" id="snap" aria-label="Щёлкнуть пальцами"><img src="hand.png" alt="Рука со щелчком" width="224" height="311"></button>
@@ -253,24 +284,26 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 <span><a href="https://magiceng.ru/publicoffer">Договор оферты</a> · <a href="https://magiceng.ru/politika">Политика конфиденциальности</a></span>
 </div></footer>
 
-<dialog id="dlg"><h2 id="dt" tabindex="-1" autofocus></h2><dl id="dd"></dl><div class="acts"><a class="btn o" href="#kontakty" id="dgo">Записаться</a><button class="btn ghost" id="dx" type="button">Закрыть</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="dclose" id="dx" type="button" aria-label="Закрыть">×</button><p class="dage" id="dage"></p><h2 id="dt" tabindex="-1" autofocus></h2><div class="chips" id="dch"></div></div><div class="db"><h3>О курсе</h3><p id="dtx"></p><div class="gain" id="dgn"></div><a class="btn o" href="#kontakty" id="dgo">Записаться на пробный урок</a></div></dialog>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
 document.documentElement.classList.add('js');
-const C=[["Английский для дошкольников","3–4 года","9 месяцев","2 раза в неделю по 45 минут","Игровой курс с героями: суриката Мими и её брат Дилан. Первые навыки общения и мотивация учиться дальше.","blue"],
-["Английский для начальной школы","6–11 лет","9 месяцев","2 раза в неделю по 50/60 минут","Graphic Grammar, Reading Time и Language in Use: грамматика через цвет, истории в анимации, живая речь.","teal"],
-["Средняя и старшая школа","11–13 лет","10 месяцев","2 раза в неделю по 60 минут","Восполняем пробелы школьной программы, развиваем речь, чтение, аудирование и письмо.","orange"],
-["Английский для взрослых","18+","10 месяцев","2 раза в неделю от 60 до 90 минут","Старт с нуля или углубление знаний. Снимаем языковой барьер через полное погружение.","yellow"],
-["Подготовка к ОГЭ и ЕГЭ","14–16 лет","от 10 месяцев","2 раза в неделю по 60 минут","Формат экзамена, прорешивание КИМов, монолог и диалог, письменная речь.","teal"],
-["Английский онлайн","Дети от 7 лет и взрослые","По расписанию","Индивидуально и в группах","Zoom, интерактивные материалы, подготовка к ОГЭ, ЕГЭ и IELTS. Для взрослых Business and General English.","blue"],
-["Интенсив по чтению","7–10 лет","3 недели","3 раза в неделю по 60 минут","Для тех, кто учит английский, но трудно читает. В конце читают короткие слова и предложения.","orange"],
-["Корпоративное обучение","Для компаний","","","Подберём программу под ваши цели и вместе их достигнем.","yellow"]];
+const C=[["Английский для дошкольников","3–4 года","9 месяцев","2 раза в неделю по 45 минут","Игровой курс для самых маленьких: занятия строятся вокруг героев, суриката Мими и её брата Дилана. Малыши слушают, повторяют, поют, рисуют и двигаются, поэтому английский быстро становится привычным и не пугает. Первые слова и фразы закрепляются в играх, а у ребёнка появляется мотивация учиться дальше.","blue","50–70","Что получит ребёнок"],
+["Английский для начальной школы","6–11 лет","9 месяцев","2 раза в неделю по 50/60 минут","Курс для школьников, которые начинают знакомиться с языком всерьёз. Грамматика объясняется через цвет и схемы (Graphic Grammar), чтение развивают истории в анимации (Reading Time), а живую речь отрабатывают на занятиях (Language in Use). Ребёнок учится понимать, говорить, читать и писать на английском, не заучивая правила наизусть.","teal","100–150","Что получит ребёнок"],
+["Средняя и старшая школа","11–13 лет","10 месяцев","2 раза в неделю по 60 минут","Курс для учеников средней и старшей школы. Мы восполняем пробелы школьной программы и закрепляем грамматику, а на каждом занятии развиваем речь, чтение, аудирование и письмо. Подросток получает уверенность на школьных уроках и привычку свободно общаться на английском.","orange","100–150","Что получит ребёнок"],
+["Английский для взрослых","18+","10 месяцев","2 раза в неделю от 60 до 90 минут","Курс для тех, кто начинает с нуля или хочет углубить знания. Полное погружение в язык помогает снять языковой барьер: на занятиях вы много говорите, слушаете и сразу применяете слова в живых ситуациях. Обучение подстраивается под ваш уровень и цели.","yellow","100–150","Что вы получите"],
+["Подготовка к ОГЭ и ЕГЭ","14–16 лет","от 10 месяцев","2 раза в неделю по 60 минут","Системная подготовка к экзамену: разбираем формат ОГЭ и ЕГЭ, регулярно прорешиваем КИМы и тренируем каждый раздел. Отдельно отрабатываем монолог и диалог в устной части и письменную речь, учимся распределять время. Ученик приходит на экзамен, зная его структуру и уверенно владея лексикой.","teal","100–150","Что получит ученик"],
+["Английский онлайн","Дети от 7 лет и взрослые","По расписанию","Индивидуально и в группах","Занятия проходят в Zoom с интерактивными материалами, индивидуально и в группах. Подходит детям от 7 лет и взрослым: готовим к ОГЭ, ЕГЭ и IELTS, а для взрослых есть курсы Business and General English. Учиться можно из любого города, не тратя время на дорогу.","blue","80–120","Что вы получите"],
+["Интенсив по чтению","7–10 лет","3 недели","3 раза в неделю по 60 минут","Курс для детей, которые уже учат английский, но с трудом читают. Мы объясняем, как буквы и сочетания складываются в звуки, много тренируем чтение вслух и разбираем простые тексты. К концу курса ребёнок читает короткие слова и предложения и перестаёт бояться незнакомого текста.","orange","50–80","Что получит ребёнок"],
+["Корпоративное обучение","Для компаний","","","Обучение сотрудников компании по программе под ваши цели: от общего английского до профессиональной лексики. Мы обсуждаем задачи, определяем уровень группы и составляем план занятий. Команда увереннее общается в переписке, на встречах и по телефону.","yellow","100–150","Что получит ваша команда"]];
 const g=document.getElementById('grid'),dlg=document.getElementById('dlg');
 C.forEach((c,i)=>{const b=document.createElement('button');b.className='card rise';b.type='button';b.style.setProperty('--c',`var(--${c[5]})`);
 b.innerHTML=`<h3>${c[0]}</h3><span>${c[1]}</span><i>Подробнее</i>`;
 if(c[5]==='yellow')b.querySelector('i').style.color='var(--ink)';
-b.onclick=()=>{dt.textContent=c[0];dd.innerHTML=[['Возраст',c[1]],['Срок',c[2]],['Занятия',c[3]]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+`<dt>О курсе</dt><dd>${c[4]}</dd>`;dlg.showModal()};
+b.onclick=()=>{dlg.dataset.k=c[5];dlg.style.setProperty('--c',`var(--${c[5]})`);dt.textContent=c[0];dage.textContent=c[1];
+dch.innerHTML=[c[2],c[3]].filter(Boolean).map(t=>`<span>${t}</span>`).join('');dtx.textContent=c[4];
+dgn.innerHTML=`<h3>${c[7]}</h3><div class="stat"><b>+${c[6]}</b><span>слов в словарном запасе</span></div><ul><li>Понимание</li><li>Произношение</li><li>Владение языком</li></ul>`;dlg.showModal()};
 g.append(b)});
 dx.onclick=()=>dlg.close();dgo.onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
@@ -300,6 +333,13 @@ document.addEventListener('mouseleave',back);
 snap.onclick=()=>{snap.classList.remove('snap');void snap.offsetWidth;snap.classList.add('snap');const r=snap.getBoundingClientRect();spawn(r.left+r.width*.5,r.top+r.height*.3,12,2)};
 // магнитные кнопки
 if(fine&&!reduce)document.querySelectorAll('[data-mag]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28-2}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+// мобильное меню
+(function(){const R=document.documentElement,bg=document.getElementById('burger'),mm=document.getElementById('mm'),sc=document.getElementById('scrim');
+function set(o){R.classList.toggle('menu-open',o);bg.setAttribute('aria-expanded',o);mm.inert=!o}
+set(false);bg.onclick=()=>set(!R.classList.contains('menu-open'));sc.onclick=()=>set(false);
+mm.querySelectorAll('a').forEach(a=>a.onclick=()=>set(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+matchMedia('(min-width:961px)').onchange=e=>{if(e.matches)set(false)}})();
 // заставка
 (function(){const it=document.getElementById('intro');if(!it)return;
 const root=document.documentElement,blk=[...document.querySelectorAll('header,main,footer.f')];
