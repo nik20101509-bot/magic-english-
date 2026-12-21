@@ -128,15 +128,32 @@ dialog[data-k=yellow] .dh{color:var(--ink)}dialog[data-k=yellow] .dsticker{color
 .panel p{max-width:34ch}
 /* teachers */
 .teach{background:var(--cream)}
-.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0}
-.tg li{background:var(--white);border-radius:22px;padding:22px;transition:transform .3s var(--ease)}
-.tg li:hover{transform:translateY(-4px) rotate(-1deg)}
-.tg b{font:800 1.1rem var(--head);display:block}
-.tg em{font-style:normal;color:var(--blue);font-weight:700}
+.th{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.cbtn{display:flex;gap:10px;margin-bottom:.6em}
+.cbtn button{width:52px;height:52px;border-radius:50%;border:0;background:var(--white);box-shadow:inset 0 0 0 2px var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
+.cbtn button:hover:not(:disabled){transform:scale(1.1);background:var(--yellow)}.cbtn button:disabled{opacity:.3;cursor:default}
+.cbtn svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tcar{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 24px 16px;margin:0 -24px;scroll-padding:0 24px}
+.tcar::-webkit-scrollbar{display:none}
+.tc{--c:var(--blue);flex:0 0 min(290px,78vw);scroll-snap-align:start;background:var(--white);border-radius:var(--r);padding:12px 12px 24px;transition:transform .35s var(--ease)}
+.tc:hover{transform:translateY(-6px)}
+.tph{position:relative;aspect-ratio:4/5;border-radius:20px;background:var(--c);overflow:hidden;isolation:isolate;margin-bottom:18px}
+.tph::before{content:"";position:absolute;inset:0;background:url(p-yellow.png) 0 0/150px;opacity:.2;z-index:-1}
+.tph .hand{position:absolute;left:50%;top:50%;width:44%;height:auto;translate:-50% -50%}
+.tph .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tph .ph[hidden]{display:none}
+.tc h3{font-size:1.5rem;line-height:1.1;margin:0 10px 10px}
+.role{margin:0 10px;font-weight:700}.langs{margin:2px 10px 0;opacity:.75}
+.exp{margin:14px 10px 0;display:inline-block;background:var(--c);color:var(--white);font:800 14px var(--head);padding:8px 16px;border-radius:99px}
+.tc.yel .exp{color:var(--ink)}
 /* reviews */
 .rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.rv blockquote{background:var(--white);border-radius:var(--r);padding:30px;font-size:1.05rem}
-.rv footer{margin-top:14px;font:700 15px var(--head)}
+.rev{background:var(--white);border-radius:var(--r);padding:26px 28px;display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 0 0 2px var(--cream)}
+.rh{display:flex;align-items:center;gap:14px}
+.av{--c:var(--blue);flex:none;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--white);display:grid;place-items:center;font:800 1.3rem var(--head)}
+.rh b{font:800 1.1rem var(--head);display:block}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:15px;color:rgba(13,13,13,.62)}
+.st{display:inline-flex;gap:2px}.st svg{width:20px;height:20px;fill:var(--yellow);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.rev p{font-size:1.05rem}.rev p a{font-weight:700;color:var(--blue)}
 .links{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
 /* faq */
 .faq{background:var(--white)}
@@ -252,25 +269,19 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 </div></section>
 
 <section class="teach" id="prepodavateli"><div class="wrap">
-<h2 class="rise">Наши преподаватели</h2>
-<ul class="tg">
-<li class="rise"><b>Ксения Киотина</b><em>Академический директор</em><br>Стаж 8 лет. Учитель английского и французского, педагог-психолог. TKT</li>
-<li class="rise"><b>Анна Михиенко</b><em>Старший преподаватель</em><br>Стаж 11 лет. TKT Module 1 и 2, Band 4</li>
-<li class="rise"><b>Наталья Галкина</b><br>Стаж 20 лет. Филолог, переводчик</li>
-<li class="rise"><b>Анна Горобенко</b><br>Стаж 8 лет. Преподаватель английского языка</li>
-<li class="rise"><b>Дарина Левадная</b><br>Стаж 5 лет. Английский и немецкий</li>
-<li class="rise"><b>Елена Комова</b><br>Стаж 3 года. Филологические дисциплины</li>
-<li class="rise"><b>Александра Осатчая</b><br>Английский и немецкий языки</li>
-</ul></div></section>
+<div class="th"><h2 class="rise">Наши преподаватели</h2><div class="cbtn"><button type="button" id="tp" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="tn" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="tcar" id="tcar" tabindex="0" aria-label="Преподаватели школы"></div>
+</div></section>
 
 <section id="otzyvy"><div class="wrap">
 <h2 class="rise">Что говорят родители и ученики</h2>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></symbol></svg>
 <div class="rv">
-<blockquote class="rise">Моя дочка просто в восторге, очень нравится атмосфера, все приветливые, добрые, разговаривают на занятии только на английском, плюс всё в игровой форме.<footer>Ева А.</footer></blockquote>
-<blockquote class="rise">Преподаватель всё понятно объясняет. Никогда не чувствовала раздражения из-за вопросов. Уже вышла на уровень B1, чем очень горжусь.<footer>Александра Ц., курс для взрослых</footer></blockquote>
-<blockquote class="rise">Ребёнок ходит 2 раза в неделю и никогда не отказывался от занятий. Он доволен, а если доволен он, то довольна и я.<footer>Фаина Ч.</footer></blockquote>
+<article class="rev rise"><div class="rh"><span class="av" style="--c:var(--blue)">И</span><div><b>Иришка</b><div class="meta"><span class="st" role="img" aria-label="Оценка 5 из 5"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><time>11 сентября</time></div></div></div><p>Ходим в эту школу уже давно,как только переехали в город. Сыну очень нравиться!Когда переехали с английским были проблемы,очень хотелось поднатаскать его с основ.Поэтому стоял вопрос о репетиторе. Но увидели рекламу об этой школе. Пошли на занятие.Теперь сын лучший в классе. Знает Английский на отлично. Может говорить и переводит самостоятельно. А летом в данной школе лагерь.Сын всегда записывается. Очень нравится. И появилось много новых друзей! Огромное спа… <a href="https://yandex.ru/maps/org/magic_english/231638164422/reviews/" rel="noopener" target="_blank">ещё</a></p></article>
+<article class="rev rise"><div class="rh"><span class="av" style="--c:var(--teal)">А</span><div><b>Александра Ц.</b><div class="meta"><span class="st" role="img" aria-label="Оценка 5 из 5"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div></div></div><p>Хожу на английский (курс для взрослых). Преподаватель все понятно объясняет. Никогда не чувствовала никакого раздражения и злости из-за вопросов. Уже вышла на уровень B1, чем очень сильно горжусь.</p></article>
+<article class="rev rise"><div class="rh"><span class="av" style="--c:var(--orange)">Е</span><div><b>Ева А.</b><div class="meta"><span class="st" role="img" aria-label="Оценка 5 из 5"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div></div></div><p>Моя дочка просто в восторге очень нравится атмосфера, всё приветливые, добрые, разговаривают на занятии только на английском, плюс всё в игровой форме (нам 4года) танцуют и поют, повторяют слова. Супер!!!</p></article>
 </div>
-<div class="links"><a class="btn y" href="https://2gis.ru/v_novgorod/branches/70000001033557519" rel="noopener" target="_blank" data-mag>Отзывы в 2ГИС</a><a class="btn ghost" href="https://yandex.ru/maps/org/magic_english/231638164422/reviews/" rel="noopener" target="_blank" data-mag>Отзывы на Яндекс Картах</a></div>
+<div class="links"><a class="btn y" href="https://2gis.ru/v_novgorod/branches/70000001033557519" rel="noopener" target="_blank" data-mag>Отзывы в 2ГИС</a><a class="btn y" href="https://yandex.ru/maps/org/magic_english/231638164422/reviews/" rel="noopener" target="_blank" data-mag>Отзывы на Яндекс Картах</a></div>
 </div></section>
 
 <section class="faq"><div class="wrap">
@@ -358,6 +369,14 @@ document.addEventListener('mouseleave',back);
 snap.onclick=()=>{snap.classList.remove('snap');void snap.offsetWidth;snap.classList.add('snap');const r=snap.getBoundingClientRect();spawn(r.left+r.width*.5,r.top+r.height*.3,12,2)};
 // магнитные кнопки
 if(fine&&!reduce)document.querySelectorAll('[data-mag]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28-2}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+// преподаватели: карусель, фото подгружаются из teacher-1.jpg … teacher-7.jpg
+(function(){const T=[["Киотина Ксения","Академический директор","Английский и французский","8 лет"],["Михиенко Анна","Старший преподаватель","Английский","11 лет"],["Галкина Наталья","Преподаватель","","20 лет"],["Горобенко Анна","Преподаватель","Английский","8 лет"],["Левадная Дарина","Преподаватель","Английский и немецкий","5 лет"],["Комова Елена","Преподаватель","","3 года"],["Осатчая Александра","Преподаватель","Английский и немецкий",""]],K=['blue','teal','orange','yellow'];
+const car=document.getElementById('tcar');
+car.innerHTML=T.map((t,i)=>{const k=K[i%4];return `<article class="tc${k==='yellow'?' yel':''}" style="--c:var(--${k})"><div class="tph"><img class="hand" src="hand-cream.png" alt=""><img class="ph" alt="Фото: ${t[0]}" data-b="teacher-${i+1}" hidden></div><h3>${t[0]}</h3><p class="role">${t[1]}</p>${t[2]?`<p class="langs">${t[2]}</p>`:''}${t[3]?`<span class="exp">Стаж ${t[3]}</span>`:''}</article>`}).join('');
+car.querySelectorAll('.ph').forEach(im=>{const E=['jpg','png','webp','jpeg'];let k=0;im.onload=()=>im.hidden=false;im.onerror=()=>{k++;k<E.length?im.src=`${im.dataset.b}.${E[k]}`:im.remove()};im.src=`${im.dataset.b}.${E[0]}`});
+const st=()=>{tp.disabled=car.scrollLeft<4;tn.disabled=car.scrollLeft+car.clientWidth>=car.scrollWidth-4},step=()=>car.querySelector('.tc').offsetWidth+18;
+tp.onclick=()=>car.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});tn.onclick=()=>car.scrollBy({left:step(),behavior:reduce?'auto':'smooth'});
+car.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st()})();
 // мобильное меню
 (function(){const R=document.documentElement,bg=document.getElementById('burger'),mm=document.getElementById('mm'),sc=document.getElementById('scrim');
 function set(o){R.classList.toggle('menu-open',o);bg.setAttribute('aria-expanded',o);mm.inert=!o}
