@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic English — английский для детей в Великом Новгороде</title>
+<meta name="description" content="Языковая школа Magic English: курсы английского для детей и взрослых, пробный урок и диагностика знаний в подарок. Великий Новгород.">
+<meta property="og:title" content="Magic English — языковая школа в Великом Новгороде">
+<meta property="og:image" content="/assets/logo.png">
+<meta name="theme-color" content="#1973E1">
+<style>
+/* Hallmark/Magic English: тёплая игровая тема, палитра и шрифты бренда */
+@font-face{font-family:"Montserrat";font-weight:800;font-display:swap;src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(assets/fonts/Montserrat-Bold.ttf)}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(assets/fonts/Nunito-Regular.ttf)}
+@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(assets/fonts/Nunito-Bold.ttf)}
+:root{--blue:#1973E1;--teal:#19A596;--yellow:#FFB955;--orange:#FA6932;--cream:#FFEBCD;--paper:#FFF8EC;--ink:#0D0D0D;--white:#fff;
+--head:"Montserrat",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif;--r:28px;--wrap:1180px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 18px/1.55 var(--body);color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;min-width:0;overflow-wrap:break-word}
+h1{font-size:clamp(2.4rem,6.2vw,5.2rem)}
+h2{font-size:clamp(2rem,4.4vw,3.6rem);margin-bottom:.5em}
+h3{font-size:1.35rem}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+section{padding:96px 0;position:relative}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--white);padding:10px 16px;border-radius:12px;z-index:99}
+.skip:focus{left:8px}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;gap:28px;height:76px}
+.nav img{height:52px;width:auto}
+.nav nav{display:flex;gap:6px;margin-left:auto}
+.nav nav a{font:700 15px var(--head);text-decoration:none;padding:10px 14px;border-radius:99px;transition:background .25s var(--ease)}
+.nav nav a:hover{background:var(--cream)}
+.tel{font:700 15px var(--head);text-decoration:none;white-space:nowrap}
+/* buttons */
+.btn{--bg:var(--blue);--fg:var(--white);display:inline-flex;align-items:center;justify-content:center;font:800 16px var(--head);background:var(--bg);color:var(--fg);border:0;border-radius:99px;padding:16px 30px;text-decoration:none;cursor:pointer;min-height:48px;transition:transform .3s var(--ease),box-shadow .3s var(--ease);box-shadow:0 8px 0 -2px color-mix(in srgb,var(--bg) 60%,var(--ink));will-change:transform}
+.btn:hover{box-shadow:0 12px 0 -2px color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.btn:active{transform:translateY(4px)!important;box-shadow:0 3px 0 -2px color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.btn.o{--bg:var(--orange)}.btn.y{--bg:var(--yellow);--fg:var(--ink)}.btn.w{--bg:var(--white);--fg:var(--ink)}
+.btn.ghost{--bg:transparent;--fg:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* hero */
+.hero{padding:40px 0 80px;min-height:calc(100svh - 76px);display:flex;align-items:center;background:var(--cream);overflow:clip;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-10%;background:url(assets/p-blue.png) 0 0/340px;opacity:.16;z-index:-2;transform:translate(calc(var(--px,0)*-26px),calc(var(--py,0)*-26px));transition:transform .5s var(--ease)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px circle at var(--mx,70%) var(--my,40%),color-mix(in srgb,var(--yellow) 70%,transparent),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;width:100%}
+.hero p{font-size:1.3rem;max-width:30ch;margin:22px 0 32px}
+.acts{display:flex;flex-wrap:wrap;gap:16px}
+.stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.stage .blob{position:absolute;inset:6%;background:var(--blue);border-radius:46% 54% 58% 42%/48% 44% 56% 52%;animation:morph 9s ease-in-out infinite;transform:translate(calc(var(--px,0)*14px),calc(var(--py,0)*14px))}
+.stage button{all:unset;cursor:pointer;position:relative;width:62%;transition:transform .5s var(--ease);transform:translate(calc(var(--px,0)*34px),calc(var(--py,0)*34px)) rotate(calc(var(--px,0)*8deg))}
+.stage button:focus-visible{outline:3px solid var(--ink);border-radius:30px}
+.stage button img{width:100%;filter:drop-shadow(0 18px 0 rgba(13,13,13,.14))}
+.stage button.snap{animation:snap .5s var(--ease)}
+.hint{position:absolute;bottom:2%;left:50%;translate:-50% 0;font:700 15px var(--head);background:var(--white);padding:10px 18px;border-radius:99px}
+@keyframes morph{50%{border-radius:58% 42% 44% 56%/52% 58% 42% 48%}}
+@keyframes snap{40%{transform:scale(.88) rotate(-8deg)}70%{transform:scale(1.08) rotate(5deg)}}
+/* facts */
+.facts{padding:0;margin-top:-1px;background:var(--blue);color:var(--white)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:44px;padding-bottom:44px}
+.facts b{display:block;font:800 clamp(3rem,7vw,5.5rem)/1 var(--head);color:var(--yellow)}
+/* why */
+.why ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.why li{grid-column:span 2;background:var(--white);border-radius:var(--r);padding:28px;transition:transform .35s var(--ease)}
+.why li:nth-child(4),.why li:nth-child(5){grid-column:span 3}
+.why li:hover{transform:translateY(-4px)}
+.why li:nth-child(1){background:var(--yellow)}.why li:nth-child(3){background:var(--teal);color:var(--white)}
+.why h3{margin-bottom:8px}
+/* courses */
+.courses{background:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{--c:var(--blue);position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:0;border-radius:var(--r);padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;cursor:pointer;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0),var(--c),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 0 -8px var(--c)}
+.card:hover::before{opacity:.55}
+.card>*{position:relative}
+.card h3{font-size:1.2rem}
+.card span{font-weight:700}
+.card i{font-style:normal;font:800 14px var(--head);background:var(--c);color:var(--white);width:max-content;padding:8px 14px;border-radius:99px}
+dialog{border:0;border-radius:var(--r);padding:36px;max-width:min(560px,92vw);background:var(--paper);box-shadow:0 30px 80px rgba(13,13,13,.35)}
+dialog::backdrop{background:rgba(13,13,13,.5);backdrop-filter:blur(4px)}
+dialog dl{margin:18px 0 26px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+dialog dt{font-weight:700}
+/* summer */
+.sum .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{border-radius:40px;padding:48px;color:var(--white);position:relative;overflow:clip;isolation:isolate;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.panel::before{content:"";position:absolute;inset:0;background:var(--pp) 0 0/280px;opacity:.28;z-index:-1;transition:transform 1.2s var(--ease)}
+.panel:hover::before{transform:scale(1.12) rotate(2deg)}
+.panel.t{background:var(--teal);--pp:url(assets/p-teal.png)}.panel.b{background:var(--orange);--pp:url(assets/p-yellow.png)}
+.panel p{max-width:34ch}
+/* teachers */
+.teach{background:var(--cream)}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0}
+.tg li{background:var(--white);border-radius:22px;padding:22px;transition:transform .3s var(--ease)}
+.tg li:hover{transform:translateY(-4px) rotate(-1deg)}
+.tg b{font:800 1.1rem var(--head);display:block}
+.tg em{font-style:normal;color:var(--blue);font-weight:700}
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rv blockquote{background:var(--white);border-radius:var(--r);padding:30px;font-size:1.05rem}
+.rv blockquote:nth-child(2){background:var(--blue);color:var(--white)}
+.rv footer{margin-top:14px;font:700 15px var(--head)}
+.links{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+/* faq */
+.faq{background:var(--white)}
+details{border-bottom:2px solid var(--cream);padding:22px 0}
+summary{font:800 1.25rem var(--head);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--orange);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;max-width:60ch}
+/* contacts */
+.contact{background:var(--blue);color:var(--white);overflow:clip;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;background:url(assets/p-yellow.png) 0 0/320px;opacity:.12;z-index:-1}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact address{font-style:normal;margin:22px 0;display:grid;gap:14px}
+.contact address a{font:800 1.4rem var(--head);text-decoration:none}
+form{background:var(--paper);color:var(--ink);border-radius:36px;padding:36px;display:grid;gap:16px}
+label{font-weight:700;display:grid;gap:6px}
+input{font:inherit;padding:15px 18px;border:2px solid var(--cream);border-radius:16px;background:var(--white);min-height:52px;transition:border-color .2s}
+input:focus{border-color:var(--blue);outline:none}
+.ck{display:flex;gap:10px;font-weight:400;font-size:15px;align-items:flex-start}
+.ck input{min-height:0;width:20px;height:20px;accent-color:var(--blue);margin-top:3px}
+footer.f{background:var(--ink);color:var(--cream);padding:40px 0;font-size:15px}
+footer.f .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer.f img{height:46px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
+.js .rise{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+@media(max-width:960px){.nav nav,.tel{display:none}.hero .wrap,.sum .wrap,.contact .wrap{grid-template-columns:1fr}.grid,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{grid-template-columns:1fr}.why ul{grid-template-columns:1fr}.why li,.why li:nth-child(n){grid-column:auto}.stage{max-width:420px;margin:auto;width:100%}.nav .btn{margin-left:auto}}
+@media(max-width:560px){section{padding:64px 0}.grid,.tg{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr}.acts .btn{width:100%}.panel{padding:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rise{opacity:1;transform:none}canvas{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header><div class="wrap nav">
+<a href="#top" aria-label="Magic English, наверх"><img src="assets/logo.png" alt="Magic English, языковая школа"></a>
+<nav aria-label="Основное меню"><a href="#kursy">Курсы</a><a href="#lager">Лето</a><a href="#prepodavateli">Преподаватели</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a></nav>
+<a class="tel" href="tel:+79021481058">+7 902 148 10 58</a>
+<a class="btn o" href="#kontakty" data-mag>Записаться</a>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<div>
+<h1>Английский для детей в Великом Новгороде</h1>
+<p>Пробный урок и диагностика знаний в подарок.</p>
+<div class="acts"><a class="btn o" href="#kontakty" data-mag>Получить бесплатно</a><a class="btn ghost" href="#kursy" data-mag>Выбрать курс</a></div>
+</div>
+<div class="stage"><div class="blob"></div>
+<button type="button" id="snap" aria-label="Щёлкнуть пальцами"><img src="assets/hand.png" alt="Рука со щелчком" width="224" height="311"></button>
+<span class="hint">Щёлкни по руке</span></div>
+</div></section>
+
+<section class="facts" aria-label="Школа в цифрах"><div class="wrap">
+<div class="rise"><b data-n="7">7</b>лет обучаем</div>
+<div class="rise"><b data-n="270">270</b>учеников выпускается ежегодно</div>
+<div class="rise"><b data-n="2">2</b>филиала в Великом Новгороде</div>
+</div></section>
+
+<section class="why"><div class="wrap">
+<h2 class="rise">Учим так, чтобы хотелось ещё</h2>
+<ul>
+<li class="rise"><h3>Быстрый результат</h3>Достижение целей с уверенностью.</li>
+<li class="rise"><h3>Внеурочная деятельность</h3>Повышение навыков и мотивации.</li>
+<li class="rise"><h3>Гибкий подход</h3>График занятий с учётом ваших потребностей.</li>
+<li class="rise"><h3>Лицензия Министерства образования</h3>Оплата маткапиталом и получение налогового вычета.</li>
+<li class="rise"><h3>Курсы для всех возрастов</h3>Индивидуально адаптированное обучение.</li>
+</ul></div></section>
+
+<section class="courses" id="kursy"><div class="wrap">
+<h2 class="rise">Курсы Magic English</h2>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sum" id="lager"><div class="wrap">
+<div class="panel t rise"><h2>Magic English Camp</h2><p>Детский лагерь: 3 смены, 2 недели, всё включено. Оставьте заявку, и мы пришлём распорядок дня и описание смен.</p><a class="btn w" href="#kontakty" data-mag>Записаться в лагерь</a></div>
+<div class="panel b rise"><h2>Интенсив «Вспомнить всё»</h2><p>Лёгкий старт нового учебного года: 2 недели, 10 занятий, и ребёнок готов к сентябрю.</p><a class="btn w" href="#kontakty" data-mag>Записаться на интенсив</a></div>
+</div></section>
+
+<section class="teach" id="prepodavateli"><div class="wrap">
+<h2 class="rise">Наши преподаватели</h2>
+<ul class="tg">
+<li class="rise"><b>Ксения Киотина</b><em>Академический директор</em><br>Стаж 8 лет. Учитель английского и французского, педагог-психолог. TKT</li>
+<li class="rise"><b>Анна Михиенко</b><em>Старший преподаватель</em><br>Стаж 11 лет. TKT Module 1 и 2, Band 4</li>
+<li class="rise"><b>Наталья Галкина</b><br>Стаж 20 лет. Филолог, переводчик</li>
+<li class="rise"><b>Анна Горобенко</b><br>Стаж 8 лет. Преподаватель английского языка</li>
+<li class="rise"><b>Дарина Левадная</b><br>Стаж 5 лет. Английский и немецкий</li>
+<li class="rise"><b>Елена Комова</b><br>Стаж 3 года. Филологические дисциплины</li>
+<li class="rise"><b>Александра Осатчая</b><br>Английский и немецкий языки</li>
+</ul></div></section>
+
+<section id="otzyvy"><div class="wrap">
+<h2 class="rise">Что говорят родители и ученики</h2>
+<div class="rv">
+<blockquote class="rise">Моя дочка просто в восторге, очень нравится атмосфера, все приветливые, добрые, разговаривают на занятии только на английском, плюс всё в игровой форме.<footer>Ева А.</footer></blockquote>
+<blockquote class="rise">Преподаватель всё понятно объясняет. Никогда не чувствовала раздражения из-за вопросов. Уже вышла на уровень B1, чем очень горжусь.<footer>Александра Ц., курс для взрослых</footer></blockquote>
+<blockquote class="rise">Ребёнок ходит 2 раза в неделю и никогда не отказывался от занятий. Он доволен, а если доволен он, то довольна и я.<footer>Фаина Ч.</footer></blockquote>
+</div>
+<div class="links"><a class="btn y" href="https://2gis.ru/v_novgorod/branches/70000001033557519" rel="noopener" target="_blank" data-mag>Отзывы в 2ГИС</a><a class="btn ghost" href="https://yandex.ru/maps/org/magic_english/231638164422/reviews/" rel="noopener" target="_blank" data-mag>Отзывы на Яндекс Картах</a></div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+<h2 class="rise">Популярные вопросы</h2>
+<details><summary>Какой вариант английского вы преподаёте: британский или американский?</summary><p>Ответит администратор: +7 902 148 10 58.</p></details>
+<details><summary>По какой программе вы обучаете?</summary><p>Ответит администратор: +7 902 148 10 58.</p></details>
+<details><summary>Можно ли записаться в середине учебного года?</summary><p>Ответит администратор: +7 902 148 10 58.</p></details>
+<details><summary>Сколько человек обучается в группе?</summary><p>Ответит администратор: +7 902 148 10 58.</p></details>
+</div></section>
+
+<section class="contact" id="kontakty"><div class="wrap">
+<div><h2>Запишитесь на пробный урок</h2>
+<address>
+<span>г. Великий Новгород, ул. Псковская, 25<br><a href="tel:+79021481058">+7 902 148 10 58</a></span>
+<span>г. Великий Новгород, ул. Кочетова, 22<br><a href="tel:+79506897900">+7 950 689 79 00</a></span>
+<a href="mailto:magiceng.vn@gmail.com">magiceng.vn@gmail.com</a>
+</address>
+<a class="btn w" href="https://magiceng.axked.ru/login?" rel="noopener" data-mag>Войти в систему обучения</a></div>
+<form action="mailto:magiceng.vn@gmail.com" method="post" enctype="text/plain">
+<label>Ваше имя<input name="name" autocomplete="name" required></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+<label>Имя и возраст ребёнка<input name="child"></label>
+<label class="ck"><input type="checkbox" required><span>Согласен с <a href="https://magiceng.ru/politika">политикой конфиденциальности</a></span></label>
+<button class="btn o" type="submit">Записаться на пробный урок</button>
+</form>
+</div></section>
+</main>
+<footer class="f"><div class="wrap">
+<img src="assets/logo-sticker.png" alt="Magic English">
+<span>ИП. ИНН 532115985953, ОГРНИП 318532100021266</span>
+<span><a href="https://magiceng.ru/publicoffer">Договор оферты</a> · <a href="https://magiceng.ru/politika">Политика конфиденциальности</a></span>
+</div></footer>
+
+<dialog id="dlg"><h2 id="dt"></h2><dl id="dd"></dl><div class="acts"><a class="btn o" href="#kontakty" id="dgo">Записаться</a><button class="btn ghost" id="dx" type="button">Закрыть</button></div></dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+document.documentElement.classList.add('js');
+const C=[["Английский для дошкольников","3–4 года","9 месяцев","2 раза в неделю по 45 минут","Игровой курс с героями: суриката Мими и её брат Дилан. Первые навыки общения и мотивация учиться дальше.","blue"],
+["Английский для начальной школы","6–11 лет","9 месяцев","2 раза в неделю по 50/60 минут","Graphic Grammar, Reading Time и Language in Use: грамматика через цвет, истории в анимации, живая речь.","teal"],
+["Средняя и старшая школа","11–13 лет","10 месяцев","2 раза в неделю по 60 минут","Восполняем пробелы школьной программы, развиваем речь, чтение, аудирование и письмо.","orange"],
+["Английский для взрослых","18+","10 месяцев","2 раза в неделю от 60 до 90 минут","Старт с нуля или углубление знаний. Снимаем языковой барьер через полное погружение.","yellow"],
+["Подготовка к ОГЭ и ЕГЭ","14–16 лет","от 10 месяцев","2 раза в неделю по 60 минут","Формат экзамена, прорешивание КИМов, монолог и диалог, письменная речь.","teal"],
+["Английский онлайн","Дети от 7 лет и взрослые","По расписанию","Индивидуально и в группах","Zoom, интерактивные материалы, подготовка к ОГЭ, ЕГЭ и IELTS. Для взрослых Business and General English.","blue"],
+["Интенсив по чтению","7–10 лет","3 недели","3 раза в неделю по 60 минут","Для тех, кто учит английский, но трудно читает. В конце читают короткие слова и предложения.","orange"],
+["Корпоративное обучение","Для компаний","","","Подберём программу под ваши цели и вместе их достигнем.","yellow"]];
+const g=document.getElementById('grid'),dlg=document.getElementById('dlg');
+C.forEach((c,i)=>{const b=document.createElement('button');b.className='card rise';b.type='button';b.style.setProperty('--c',`var(--${c[5]})`);
+b.innerHTML=`<h3>${c[0]}</h3><span>${c[1]}</span><i>Подробнее</i>`;
+if(c[5]==='yellow')b.querySelector('i').style.color='var(--ink)';
+b.onclick=()=>{dt.textContent=c[0];dd.innerHTML=[['Возраст',c[1]],['Срок',c[2]],['Занятия',c[3]]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+`<dt>О курсе</dt><dd>${c[4]}</dd>`;dlg.showModal()};
+b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')};
+g.append(b)});
+dx.onclick=()=>dlg.close();dgo.onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const hero=document.querySelector('.hero');
+// счётчики
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;if(reduce)return;new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}).observe(el)});
+// щелчок: звёздное созвездие
+const cv=document.getElementById('fx'),x=cv.getContext('2d'),P=[],COL=['#1973E1','#19A596','#FFB955','#FA6932'];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function star(cx,cy,r,rot){x.beginPath();for(let i=0;i<10;i++){const a=rot+i*Math.PI/5,d=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d)}x.closePath()}
+function spawn(px,py,n,s){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(Math.random()*3+1)*s;P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-s,r:Math.random()*7+5,rot:Math.random()*6,l:1,c:COL[i%4]})}}
+function loop(){x.clearRect(0,0,cv.width,cv.height);for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.018;p.rot+=.06;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.c;star(p.x,p.y,p.r*p.l+2,p.rot);x.fill()}requestAnimationFrame(loop)}
+if(!reduce){loop();
+if(fine){let lx=0,ly=0;addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-lx,e.clientY-ly)>34){lx=e.clientX;ly=e.clientY;spawn(lx,ly,1,.5)}
+const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',e.clientX-r.left+'px');hero.style.setProperty('--my',e.clientY-r.top+'px');
+hero.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));hero.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))})}}
+snap.onclick=e=>{snap.classList.remove('snap');void snap.offsetWidth;snap.classList.add('snap');if(!reduce){const r=snap.getBoundingClientRect();spawn(r.left+r.width*.5,r.top+r.height*.3,34,4)}};
+// магнитные кнопки
+if(fine&&!reduce)document.querySelectorAll('[data-mag]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28-2}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+</script>
+</body>
+</html>
