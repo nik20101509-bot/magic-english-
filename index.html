@@ -8,6 +8,7 @@
 <meta property="og:title" content="Magic English — языковая школа в Великом Новгороде">
 <meta property="og:image" content="/logo.png">
 <meta name="theme-color" content="#1973E1">
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")}catch(e){}</script>
 <style>
 /* Hallmark/Magic English: тёплая игровая тема, палитра и шрифты бренда */
 @font-face{font-family:"Montserrat";font-weight:800;font-display:swap;src:url(Montserrat-ExtraBold.ttf)}
@@ -130,10 +131,30 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 .js .rise.in{opacity:1;transform:none}
 @media(max-width:960px){.nav nav,.tel{display:none}.hero .wrap,.sum .wrap,.contact .wrap{grid-template-columns:1fr}.grid,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{grid-template-columns:1fr}.why ul{grid-template-columns:1fr}.why li,.why li:nth-child(n){grid-column:auto}.stage{max-width:420px;margin:auto;width:100%}.nav .btn{margin-left:auto}}
 @media(max-width:560px){section{padding:64px 0}.grid,.tg{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr}.acts .btn{width:100%}.panel{padding:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rise{opacity:1;transform:none}canvas{display:none}}
+/* заставка: рука, надпись прилетает, щелчок, всё падает вниз */
+.intro{display:none}
+.intro-on{overflow:hidden}
+.intro-on .intro{display:grid}
+.intro{position:fixed;inset:0;z-index:80;background:var(--blue);place-items:center;overflow:hidden;isolation:isolate}
+.intro::before{content:"";position:absolute;inset:-6%;background:url(p-yellow.png) 0 0/340px;opacity:.16;z-index:-1}
+.lock{position:relative;width:min(80vw,760px);aspect-ratio:1356/754}
+.lock img{position:absolute;display:block;max-width:none;height:auto}
+.ih{left:0;top:0;width:41.08%;transform:translateX(71.7%) scale(.15);opacity:0;transform-origin:50% 62%}
+.it{left:39.38%;top:23.34%;width:60.62%;opacity:0;transform:translate(16%,14%) rotate(6deg) scale(.85);transform-origin:0 100%}
+.intro.pop .ih{transform:translateX(71.7%);opacity:1;transition:transform .7s var(--ease),opacity .25s}
+.intro.dock .ih{transform:none;transition:transform .95s var(--ease)}
+.intro.dock .it{transform:none;opacity:1;transition:transform .95s var(--ease),opacity .45s}
+.intro.snap .ih{animation:isnap .5s var(--ease)}
+@keyframes isnap{0%{transform:none}35%{transform:scale(.9) rotate(-5deg)}70%{transform:scale(1.06) rotate(2deg)}100%{transform:none}}
+.intro.fall{transform:translateY(105%);transition:transform 1s cubic-bezier(.55,0,.9,.45)}
+.intro.fall .lock{transform:translateY(22vh) rotate(-5deg);transition:transform 1s cubic-bezier(.55,0,.9,.45)}
+.iskip{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));font:700 15px var(--head);color:var(--white);background:transparent;border:2px solid rgba(255,255,255,.7);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.iskip:hover{background:rgba(255,255,255,.16)}.iskip:focus-visible{outline:3px solid var(--white)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rise{opacity:1;transform:none}canvas{display:none}.intro{display:none!important}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro"><div class="lock"><img class="ih" src="intro-hand.png" alt="" width="557" height="754"><img class="it" src="intro-text.png" alt="Magic English, языковая школа" width="822" height="528"></div><button type="button" class="iskip" id="iskip">Пропустить</button></div>
 <a class="skip" href="#main">К содержимому</a>
 <header><div class="wrap nav">
 <a href="#top" aria-label="Magic English, наверх"><img src="logo.png" alt="Magic English, языковая школа"></a>
@@ -279,6 +300,22 @@ document.addEventListener('mouseleave',back);
 snap.onclick=()=>{snap.classList.remove('snap');void snap.offsetWidth;snap.classList.add('snap');const r=snap.getBoundingClientRect();spawn(r.left+r.width*.5,r.top+r.height*.3,12,2)};
 // магнитные кнопки
 if(fine&&!reduce)document.querySelectorAll('[data-mag]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28-2}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+// заставка
+(function(){const it=document.getElementById('intro');if(!it)return;
+const root=document.documentElement,blk=[...document.querySelectorAll('header,main,footer.f')];
+if(!root.classList.contains('intro-on')){it.remove();return}
+blk.forEach(e=>e.inert=true);
+let done=false,fell=false;const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
+function end(){if(done)return;done=true;T.forEach(clearTimeout);root.classList.remove('intro-on');blk.forEach(e=>e.inert=false);it.remove()}
+function fall(){if(fell)return;fell=true;it.classList.add('fall');it.addEventListener('transitionend',e=>{if(e.target===it&&e.propertyName==='transform')end()});at(1400,end)}
+function start(){if(done||fell)return;it.classList.add('pop');
+at(800,()=>it.classList.add('dock'));
+at(2000,()=>{it.classList.add('snap');at(170,()=>{const r=it.querySelector('.ih').getBoundingClientRect();spawn(r.left+r.width*.6,r.top+r.height*.3,16,2.4)})});
+at(2750,fall)}
+document.getElementById('iskip').onclick=fall;
+addEventListener('keydown',e=>{if(e.key==='Escape')fall()});
+Promise.race([Promise.all([...it.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1500))]).then(start);
+at(7000,end)})();
 </script>
 </body>
 </html>
