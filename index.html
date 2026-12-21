@@ -122,9 +122,9 @@ dialog[data-k=yellow] .dh{color:var(--ink)}dialog[data-k=yellow] .dsticker{color
 /* summer */
 .sum .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .panel{border-radius:40px;padding:48px;color:var(--white);position:relative;overflow:clip;isolation:isolate;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-.panel::before{content:"";position:absolute;inset:0;background:var(--hc);-webkit-mask:url(p-yellow.png) 0 0/280px;mask:url(p-yellow.png) 0 0/280px;opacity:.5;z-index:-1;transition:transform 1.2s var(--ease)}
+.panel::before{content:"";position:absolute;inset:0;background:var(--hc);-webkit-mask:url(p-yellow.png) 0 0/280px;mask:url(p-yellow.png) 0 0/280px;opacity:.6;z-index:-1;transition:transform 1.2s var(--ease)}
 .panel:hover::before{transform:scale(1.12) rotate(2deg)}
-.panel.t{background:var(--teal);--hc:var(--orange)}.panel.b{background:var(--orange);--hc:var(--teal)}
+.panel.t{background:var(--teal);--hc:color-mix(in srgb,var(--teal) 80%,var(--ink))}.panel.b{background:var(--orange);--hc:color-mix(in srgb,var(--orange) 80%,var(--ink))}
 .panel p{max-width:34ch}
 /* teachers */
 .teach{background:var(--cream)}
@@ -170,8 +170,8 @@ details p{margin-top:12px;max-width:60ch}
 .contact address a{font:800 1.4rem var(--head);text-decoration:none}
 form{background:var(--paper);color:var(--ink);border-radius:36px;padding:36px;display:grid;gap:16px}
 label{font-weight:700;display:grid;gap:6px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px}
-input{font:inherit;padding:15px 18px;border:2px solid var(--cream);border-radius:16px;background:var(--white);min-height:52px;transition:border-color .2s}
+.two label{min-width:0}.two{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px}
+input{font:inherit;padding:15px 18px;border:2px solid var(--cream);border-radius:16px;background:var(--white);min-height:52px;width:100%;min-width:0;transition:border-color .2s}
 input:focus{border-color:var(--blue);outline:none}
 .ck{display:flex;gap:10px;font-weight:400;font-size:15px;align-items:flex-start}
 .ck input{min-height:0;width:20px;height:20px;accent-color:var(--blue);margin-top:3px}
