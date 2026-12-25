@@ -387,7 +387,7 @@ $('#otzyvy .rv').innerHTML=L('reviews').map((r,i)=>`<article class="rev"><div cl
 $('#faqs').innerHTML=L('faq').map(f=>`<details><summary>${f.q}</summary><p>${f.a||'Ответит администратор: '+phone+'.'}</p></details>`).join('');
 document.querySelectorAll('.facts .wrap>div').forEach((d,i)=>{const f=L('facts')[i];if(f)d.innerHTML=`<b data-n="${+f.n}">${+f.n}</b>${f.t}`});
 const gal=(id,items)=>{const sec=document.getElementById(id);sec.hidden=!items.length;sec.querySelector('.gal').innerHTML=items.map(p=>`<img src="${p.src}" alt="${p.cap||'Magic English'}" loading="lazy">`).join('')};
-const own=L('gallery').filter(p=>!p.dev||p.dev===(narrow?'mob':'pc'));gal('gallery',own.length?own:L('gallery'));
+gal('gallery',L('gallery'));
 gal('certSchool',L('certSchool'));gal('certStudents',L('certStudents'));
 const bn=D.banner||{},el=$('#banner');el.hidden=!bn.t;el.textContent=bn.t||'';if(/^https?:/.test(bn.u||''))el.href=bn.u;else el.removeAttribute('href');
 }
