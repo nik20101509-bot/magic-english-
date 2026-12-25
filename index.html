@@ -304,14 +304,15 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
 <a href="mailto:magiceng.vn@gmail.com">magiceng.vn@gmail.com</a>
 </address>
 <a class="btn w" href="https://magiceng.axked.ru/login?" rel="noopener" data-mag>Войти в систему обучения</a></div>
-<form>
+<form novalidate>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Филиал<select name="branch" required><option value="" selected disabled>Выберите филиал</option><option>ул. Псковская, 25</option><option>ул. Кочетова, 22</option></select></label>
 <label>Ваше имя<input name="name" autocomplete="name" required></label>
 <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
-<div class="two"><label>Имя ребёнка<input name="child" autocomplete="off"></label><label>Возраст<input name="age" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="7"></label></div>
+<div class="two"><label>Имя ребёнка<input name="child" autocomplete="off" required></label><label>Возраст<input name="age" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="7" required></label></div>
 <label class="ck"><input type="checkbox" required><span>Согласен с <a href="https://magiceng.ru/politika">политикой конфиденциальности</a></span></label>
 <button class="btn o" type="submit">Записаться на пробный урок</button>
-<p id="fmsg" role="status"></p>
+<p id="fmsg" role="alert"></p>
 </form>
 </div></section>
 </main>
@@ -342,6 +343,11 @@ document.getElementById('lbn').onclick=()=>show(i+1);
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)})})();
 </script>
+<style>
+form select{font:inherit;color:inherit;padding:15px 18px;border:2px solid var(--cream);border-radius:16px;background:var(--white);min-height:52px;width:100%;min-width:0}
+#fmsg.err{font-size:14px;color:#C2410C}
+form [aria-invalid]{outline:2px solid #C2410C;outline-offset:1px}
+</style>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
@@ -415,7 +421,14 @@ fetch(CONTENT_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0
 .catch(()=>{g.innerHTML='<p>Не удалось загрузить курсы. Позвоните нам: +7 902 148 10 58.</p>'});
 // заявка уходит боту, а он пересылает её администраторам в Telegram
 const form=document.querySelector('form'),msg=document.getElementById('fmsg');
-form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Отправляем…';
+form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('[type=submit]');
+// пока заполнено не всё, заявка не уходит
+const f=form.elements,bad=[...form.querySelectorAll('[required]')].filter(el=>el.type==='checkbox'?!el.checked:!el.value.trim());
+const err=bad.length?'Заполните все поля и отметьте согласие.':f.phone.value.replace(/\D/g,'').length<10?'Проверьте номер телефона: в нём не хватает цифр.':!/^\d{1,2}$/.test(f.age.value.trim())?'Возраст укажите цифрами.':'';
+form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+msg.classList.toggle('err',!!err);
+if(err){msg.textContent=err;bad.forEach(el=>el.setAttribute('aria-invalid','true'));if(bad[0])bad[0].focus();return}
+btn.disabled=true;msg.textContent='Отправляем…';
 try{const r=await fetch(BOT_URL+'/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
 if(!r.ok)throw r.status;form.reset();msg.textContent='Заявка отправлена. Мы вам позвоним.'}
 catch(err){msg.textContent=err===429?'Слишком много заявок. Попробуйте через 10 минут.':'Не получилось отправить. Позвоните нам: +7 902 148 10 58.'}
